@@ -1,0 +1,1458 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moharrom X - তৈরি করুন • প্রকাশ করুন • আবিষ্কার করুন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #050811;
+      --bg-panel: #0d1629;
+      --bg-card: #081022;
+      --border-glow: rgba(56, 189, 248, 0.42);
+      --accent-blue: #2563eb;
+      --accent-cyan: #38bdf8;
+      --accent-green: #16a34a;
+      --accent-gold: #facc15;
+      --accent-red: #dc2626;
+      --text-white: #ffffff;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.28), transparent 34%),
+        radial-gradient(circle at 88% 15%, rgba(220, 38, 38, 0.2), transparent 36%),
+        linear-gradient(180deg, #050811 0%, #091124 48%, #050811 100%);
+      color: var(--text-white);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Header */
+    .top-header {
+      background: linear-gradient(90deg, #040814 0%, #0b1b3d 50%, #040814 100%);
+      border-bottom: 2px solid #2563eb;
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: #fff;
+      text-align: left;
+    }
+
+    .brand-badge {
+      width: 54px; height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #1e3a8a 58%, #f59e0b 100%);
+      display: grid; place-items: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800; font-size: 20px; color: #fff;
+      border: 2px solid #fde047;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-badge::before {
+      content: "♛";
+      position: absolute;
+      top: -13px;
+      font-size: 13px;
+      color: #facc15;
+    }
+
+    .brand-text h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .brand-text h1 span { color: #facc15; }
+    .brand-text p { font-size: 11px; color: #bae6fd; font-weight: 600; }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 4px 6px 4px 16px;
+      border: 2px solid #38bdf8;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #0f172a;
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-box button {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #facc15;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-login { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: 1px solid #93c5fd; }
+    .btn-register { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; border: 1px solid #86efac; }
+    .btn-red { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; border: 1.5px solid #fca5a5; }
+    .btn-gold { background: linear-gradient(135deg, #facc15, #ca8a04); color: #0f172a; border: 1px solid #fef08a; }
+    .btn-dark { background: #1e293b; color: #fff; border: 1px solid #475569; }
+
+    /* Navigation Bars */
+    .nav-primary {
+      background: linear-gradient(90deg, #0b1938, #132a5e, #0b1938);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 8px 10px;
+    }
+
+    .nav-secondary {
+      background: #070d1d;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 10px;
+    }
+
+    .nav-list {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-primary button {
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-primary button.active,
+    .nav-primary button:hover {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: #fde047;
+    }
+
+    .nav-secondary button {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+    .nav-secondary button:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #fde047;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 14px auto;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #searchNotice {
+      display: none;
+      background: linear-gradient(90deg, #1e3a8a, #0e7490);
+      border: 1.5px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+      background:
+        linear-gradient(96deg, rgba(235, 248, 255, 0.96) 0%, rgba(219, 239, 255, 0.9) 46%, rgba(14, 116, 144, 0.84) 76%, rgba(15, 23, 42, 0.94) 100%),
+        repeating-linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0 16px, transparent 16px 32px);
+      color: #0f172a;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.28);
+    }
+
+    .hero h2 { font-size: clamp(24px, 3.3vw, 42px); font-weight: 800; line-height: 1.15; color: #041336; margin-bottom: 8px; }
+    .hero .subtitle { font-size: 15.5px; font-weight: 700; color: #1e293b; margin-bottom: 12px; }
+    .hero-features { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; font-weight: 700; }
+    .hero-features li::before { content: "✔ "; color: #16a34a; font-weight: 900; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .creator-card {
+      background: linear-gradient(180deg, #0f172a, #1e3a8a);
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .creator-card .avatar {
+      width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #facc15);
+      color: #0f172a; display: grid; place-items: center; font-size: 26px;
+    }
+    .hero-logo-banner {
+      grid-column: 1 / -1; text-align: center;
+      background: rgba(6, 12, 28, 0.92); border: 2px solid #facc15;
+      border-radius: 12px; padding: 8px 14px; color: #fff; font-weight: 800; font-size: 14px;
+    }
+    .hero-logo-banner span { color: #facc15; }
+
+    /* Categories */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(98px, 1fr));
+      gap: 8px;
+    }
+    .cat-card {
+      border-radius: 12px;
+      padding: 11px 6px;
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease;
+    }
+    .cat-card:hover { transform: translateY(-3px); }
+    .cat-card .icon { font-size: 24px; display: block; margin-bottom: 3px; }
+    .cat-card .title { font-size: 12px; line-height: 1.15; }
+    .cat-card .count { font-size: 10.5px; opacity: 0.92; margin-top: 2px; }
+
+    /* Section Boxes */
+    .section-box {
+      background: linear-gradient(180deg, rgba(15, 29, 62, 0.94), rgba(8, 16, 36, 0.96));
+      border: 1.5px solid var(--border-glow);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.12);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(90deg, #1d4ed8, #0e7490, #1d4ed8);
+      border-radius: 9px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      border: 1px solid #7dd3fc;
+      flex-wrap: wrap;
+    }
+    .section-header h3 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .see-all {
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde047;
+      border: 1px solid #fde047;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .see-all:hover { background: #fde047; color: #0f172a; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .item-card:hover { border-color: #facc15; transform: translateY(-2px); }
+
+    .thumb {
+      height: 74px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .item-name { font-size: 12px; font-weight: 700; line-height: 1.22; }
+    .item-rating { font-size: 11px; color: #fde047; font-weight: 700; }
+    .dl-btn {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      width: 100%;
+    }
+    .dl-btn:hover { filter: brightness(1.12); }
+
+    /* News */
+    .news-list { display: flex; flex-direction: column; gap: 8px; }
+    .news-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      padding: 7px 8px;
+      cursor: pointer;
+    }
+    .news-row:hover { border-color: #fde047; }
+    .news-badge {
+      width: 64px; height: 42px; border-radius: 6px;
+      display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0;
+    }
+    .news-row strong { font-size: 13px; display: block; }
+    .news-row small { color: #94a3b8; font-size: 11px; }
+
+    /* Dev, Stats, Why Us */
+    .dev-box { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; align-items: center; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
+    .check-list li::before { content: "✔ "; color: #4ade80; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .stat-card {
+      background: rgba(6, 12, 28, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 10px;
+      padding: 12px 6px;
+      cursor: pointer;
+    }
+    .stat-card .num { font-size: 18px; font-weight: 800; color: #4ade80; }
+    .stat-card .lbl { font-size: 11px; color: #e2e8f0; }
+
+    .secure-seal {
+      background: linear-gradient(135deg, #065f46, #0f766e);
+      border: 2px solid #facc15;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Reviews & Offer */
+    .bottom-promo { display: grid; grid-template-columns: 2.3fr 1fr; gap: 14px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .review-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .review-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+    }
+    .stars { color: #facc15; font-size: 12px; }
+
+    .offer-card {
+      background: linear-gradient(145deg, #1d4ed8, #312e81);
+      border: 2px solid #facc15;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 20px;
+      background: linear-gradient(180deg, #060b18, #03060d);
+      border-top: 2px solid #2563eb;
+      padding: 24px 14px 0;
+    }
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto 20px;
+      display: grid;
+      grid-template-columns: 1.3fr repeat(4, 1fr) 1.3fr;
+      gap: 18px;
+    }
+    .footer-col h4 { color: #facc15; font-size: 15px; margin-bottom: 8px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .footer-col ul button {
+      background: none; border: none; color: #cbd5e1; font-size: 13px; text-align: left; padding: 2px 0;
+    }
+    .footer-col ul button:hover { color: #fde047; }
+
+    .social-row { display: flex; gap: 8px; margin-top: 10px; }
+    .social-row button {
+      width: 32px; height: 32px; border-radius: 50%; background: #1e293b; color: #fff;
+      display: grid; place-items: center; font-size: 13px; border: 1px solid #38bdf8;
+    }
+    .newsletter-form { display: flex; gap: 6px; margin-top: 8px; }
+    .newsletter-form input {
+      flex: 1; padding: 8px 10px; border-radius: 6px; border: none; font-size: 13px; color: #0f172a; min-width: 0;
+    }
+    .newsletter-form button {
+      background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 8px 12px; font-weight: 700;
+    }
+
+    .copyright-bar { background: #02040a; border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 14px; }
+    .copyright-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px;
+    }
+    .lang-select { background: #0f172a; color: #fff; border: 1px solid #38bdf8; border-radius: 6px; padding: 5px 10px; }
+    .red-accent-bar {
+      height: 28px;
+      background: repeating-linear-gradient(115deg, #050811 0 36px, #991b1b 36px 46px, #050811 46px 90px);
+      display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: #e2e8f0; text-align: center; padding: 0 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 900;
+      place-items: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 18px;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .modal-close {
+      background: #1e293b; border: 1px solid #475569; color: #f87171;
+      width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; flex-shrink: 0;
+    }
+    .modal-form { display: flex; flex-direction: column; gap: 10px; }
+    .modal-form label { font-size: 13px; color: #bae6fd; font-weight: 600; }
+    .modal-form input, .modal-form select, .modal-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .progress-track {
+      width: 100%; height: 18px; background: #1e293b; border-radius: 999px;
+      overflow: hidden; margin: 12px 0; border: 1px solid #38bdf8;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #2563eb, #22c55e);
+      transition: width 0.16s linear;
+    }
+
+    .arcade-arena {
+      position: relative;
+      height: 220px;
+      background: radial-gradient(circle, #1e293b, #020617);
+      border: 2px solid #facc15;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .arcade-target {
+      position: absolute;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: linear-gradient(135deg, #facc15, #ea580c);
+      font-size: 26px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.7);
+      transition: top 0.15s ease, left 0.15s ease;
+    }
+
+    .promo-code-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #020617; border: 2px dashed #facc15;
+      border-radius: 10px; padding: 10px 14px; margin: 12px 0;
+      font-family: 'Poppins', sans-serif; font-weight: 800; color: #facc15; font-size: 18px;
+    }
+
+    #toast {
+      position: fixed; bottom: 20px; right: 20px; left: auto;
+      background: #16a34a; color: #fff; padding: 12px 18px;
+      border-radius: 10px; font-weight: 700; font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transform: translateY(120px); opacity: 0;
+      transition: all 0.25s ease; z-index: 1200;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .category-grid { grid-template-columns: repeat(5, 1fr); }
+      .grid-3, .bottom-promo, .footer-grid { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-4, .reviews-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .dev-box { grid-template-columns: 1fr; }
+      .hero { padding: 18px; }
+      #toast { left: 14px; right: 14px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button class="brand" onclick="goHome()">
+        <div class="brand-badge">MX</div>
+        <div class="brand-text">
+          <h1>Moharrom <span>X</span></h1>
+          <p id="t-tagline">তৈরি করুন • প্রকাশ করুন • আবিষ্কার করুন</p>
+        </div>
+      </button>
+
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="গেম, অ্যাপ, সফটওয়্যার খুঁজুন..." />
+        <button id="searchBtn" aria-label="খুঁজুন">🔍</button>
+      </div>
+
+      <div class="auth-actions" id="authArea"></div>
+    </div>
+  </header>
+
+  <!-- Primary Navigation -->
+  <nav class="nav-primary">
+    <ul class="nav-list" id="primaryNav">
+      <li><button class="active" onclick="navClick(this, 'top')">🏠 হোম</button></li>
+      <li><button onclick="navClick(this, 'games')">🎮 গেমস</button></li>
+      <li><button onclick="navClick(this, 'apps')">🤖 অ্যান্ড্রয়েড অ্যাপ</button></li>
+      <li><button onclick="navClick(this, 'apps')"> আইকন অ্যাপ</button></li>
+      <li><button onclick="navClick(this, 'software')">💻 কম্পিউটার সফটওয়্যার</button></li>
+      <li><button onclick="navClick(this, 'tools')">🌐 ওয়েব অ্যাপ</button></li>
+      <li><button onclick="openTutorialsModal()">🎬 টিউটরিয়াল করুন</button></li>
+    </ul>
+  </nav>
+
+  <!-- Secondary Navigation -->
+  <nav class="nav-secondary">
+    <ul class="nav-list">
+      <li><button onclick="openCatalogModal('software', '📦 ডিজিটাল পণ্য')">📦 ডিজিটাল পণ্য</button></li>
+      <li><button onclick="openInfoModal('🔩 হার্ডওয়্যার গাইড', 'গেমিং পিসি, মেকানিক্যাল কীবোর্ড, গ্রাফিক্স কার্ড ও মোবাইল অ্যাক্সেসরিজের আপডেটেড রিভিউ এবং সুপারিশ।')">🔩 হার্ডওয়্যার</button></li>
+      <li><button onclick="openPublishModal()">👨‍💻 ডেভেলপার</button></li>
+      <li><button onclick="openOfferModal()">👑 প্রিমিয়াম সদস্যপদ</button></li>
+      <li><button onclick="scrollToId('news')">📰 খবর</button></li>
+      <li><button onclick="openNewsModal(0)">📝 ব্লগ</button></li>
+      <li><button onclick="openFormModal('💬 সহায়তা কেন্দ্র (Support Ticket)', 'support')">💬 সহায়তা কেন্দ্র</button></li>
+      <li><button onclick="openInfoModal('✉️ আমাদের সম্পর্কে', 'Moharrom X হলো গেমার, ডেভেলপার ও ডিজিটাল নির্মাতাদের জন্য নিরাপদ বাংলা প্ল্যাটফর্ম—যেখানে এক জায়গাতেই সব গেম, অ্যাপ, সফটওয়্যার ও টুলস পাওয়া যায়।')">✉️ আমাদের সম্পর্কে</button></li>
+      <li><button onclick="openFormModal('📞 যোগাযোগ করুন', 'contact')">📞 যোগাযোগ</button></li>
+    </ul>
+  </nav>
+
+  <main class="container" id="top">
+    <div id="searchNotice">
+      <span id="searchNoticeText"></span>
+      <button class="see-all" onclick="clearSearch()">ফিল্টার মুছুন</button>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <h2 id="t-hero-title">গেম, অ্যাপ ও সফটওয়্যারের সর্বোচ্চ প্ল্যাটফর্ম!</h2>
+        <p class="subtitle" id="t-hero-sub">ডাউনলোড করুন, উপভোগ করুন, এবং আপনার সৃষ্টিকে বিশ্বে ছড়িয়ে দিন!</p>
+        <ul class="hero-features">
+          <li>হাজারো গেম, অ্যাপ ও সফটওয়্যার</li>
+          <li>নিরাপদ ও নির্ভরযোগ্য ডাউনলোড</li>
+          <li>ডেভেলপারের জন্য সহজ প্রকাশনা ব্যবস্থা</li>
+        </ul>
+        <div class="hero-cta">
+          <button class="btn btn-red" onclick="openDownloadModal('Moharrom X App v3.5')">⬇ এখনই ডাউনলোড করুন</button>
+          <button class="btn btn-register" onclick="openPublishModal()">🚀 নিজের পণ্য প্রকাশ করুন</button>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="creator-card"><div class="avatar">👨‍💻</div><div>ক্রিয়েটর ১</div></div>
+        <div class="creator-card"><div class="avatar">🧑‍🚀</div><div>ক্রিয়েটর ২</div></div>
+        <div class="creator-card"><div class="avatar">🎮</div><div>ক্রিয়েটর ৩</div></div>
+        <div class="hero-logo-banner">MX <span>Moharrom X</span> — Create • Publish • Discover</div>
+      </div>
+    </section>
+
+    <!-- 10 Colorful Category Cards -->
+    <section class="category-grid" id="categories">
+      <button class="cat-card" onclick="openCatalogModal('games', '🎮 গেমস (15,000+)')" style="background:linear-gradient(135deg,#7e22ce,#581c87)"><span class="icon">🎮</span><div class="title">গেমস</div><div class="count">(15,000+)</div></button>
+      <button class="cat-card" onclick="openCatalogModal('apps', '🤖 অ্যান্ড্রয়েড অ্যাপ (25,000+)')" style="background:linear-gradient(135deg,#16a34a,#15803d)"><span class="icon">🤖</span><div class="title">অ্যান্ড্রয়েড অ্যাপ</div><div class="count">(25,000+)</div></button>
+      <button class="cat-card" onclick="openCatalogModal('apps', ' আইকন অ্যাপ (12,000+)')" style="background:linear-gradient(135deg,#0284c7,#0369a1)"><span class="icon"></span><div class="title">আইকন অ্যাপ</div><div class="count">(12,000+)</div></button>
+      <button class="cat-card" onclick="openCatalogModal('software', '💻 কম্পিউটার সফটওয়্যার (18,000+)')" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a)"><span class="icon">🪟</span><div class="title">কম্পিউটার সফটওয়্যার</div><div class="count">(18,000+)</div></button>
+      <button class="cat-card" onclick="openCatalogModal('tools', '🌐 ওয়েব অ্যাপ (8,000+)')" style="background:linear-gradient(135deg,#ea580c,#c2410c)"><span class="icon">🌐</span><div class="title">ওয়েব অ্যাপ</div><div class="count">(8,000+)</div></button>
+      <button class="cat-card" onclick="openCatalogModal('software', '📦 ডিজিটাল পণ্য (10,000+)')" style="background:linear-gradient(135deg,#db2777,#9d174d)"><span class="icon">📦</span><div class="title">ডিজিটাল পণ্য</div><div class="count">(10,000+)</div></button>
+      <button class="cat-card" onclick="openInfoModal('🔩 হার্ডওয়্যার (5,000+)', 'গেমিং পিসি, প্রসেসর, গ্রাফিক্স কার্ড, রাউটার ও পেরিফেরাল হার্ডওয়্যারের তালিকা ও রিভিউ।')" style="background:linear-gradient(135deg,#0f766e,#115e59)"><span class="icon">🔩</span><div class="title">হার্ডওয়্যার</div><div class="count">(5,000+)</div></button>
+      <button class="cat-card" onclick="openOfferModal()" style="background:linear-gradient(135deg,#6d28d9,#4c1d95)"><span class="icon">👑</span><div class="title">প্রিমিয়াম সদস্যপদ</div><div class="count">VIP</div></button>
+      <button class="cat-card" onclick="openPublishModal()" style="background:linear-gradient(135deg,#15803d,#14532d)"><span class="icon">&lt;/&gt;</span><div class="title">ডেভেলপার কমিউনিটি</div><div class="count">SDK</div></button>
+      <button class="cat-card" onclick="openCatalogModal('all', '★ সকল ক্যাটাগরি')" style="background:linear-gradient(135deg,#eab308,#ca8a04)"><span class="icon">★</span><div class="title">আরও...</div><div class="count">সব</div></button>
+    </section>
+
+    <!-- Row 1: Popular Games, Apps, Software -->
+    <section class="grid-3">
+      <div class="section-box" id="games">
+        <div class="section-header">
+          <h3 id="t-sec-games">🎮 জনপ্রিয় গেমস</h3>
+          <button class="see-all" onclick="openCatalogModal('games', '🎮 সকল গেমস')">সব দেখুন →</button>
+        </div>
+        <div class="grid-4" id="gamesGrid"></div>
+      </div>
+
+      <div class="section-box" id="apps">
+        <div class="section-header">
+          <h3 id="t-sec-apps">📱 জনপ্রিয় অ্যাপস</h3>
+          <button class="see-all" onclick="openCatalogModal('apps', '📱 সকল অ্যাপস')">সব দেখুন →</button>
+        </div>
+        <div class="grid-4" id="appsGrid"></div>
+      </div>
+
+      <div class="section-box" id="software">
+        <div class="section-header">
+          <h3 id="t-sec-software">💿 জনপ্রিয় সফটওয়্যার</h3>
+          <button class="see-all" onclick="openCatalogModal('software', '💿 সকল সফটওয়্যার')">সব দেখুন →</button>
+        </div>
+        <div class="grid-4" id="softwareGrid"></div>
+      </div>
+    </section>
+
+    <!-- Row 2: Play Games, Tools, Latest News -->
+    <section class="grid-3">
+      <div class="section-box" id="play">
+        <div class="section-header">
+          <h3>🕹️ জনপ্রিয় গেম খেলুন</h3>
+          <button class="see-all" onclick="openMiniGameModal('8 Ball Pool', '🎱')">এখনই খেলুন →</button>
+        </div>
+        <div class="grid-4" id="playGrid"></div>
+      </div>
+
+      <div class="section-box" id="tools">
+        <div class="section-header">
+          <h3>🛠️ দরকারী টুলস ও ইউটিলিটি</h3>
+          <button class="see-all" onclick="openCatalogModal('tools', '🛠️ সকল টুলস ও ইউটিলিটি')">সব দেখুন →</button>
+        </div>
+        <div class="grid-4" id="toolsGrid"></div>
+      </div>
+
+      <div class="section-box" id="news">
+        <div class="section-header">
+          <h3>📰 সর্বশেষ খবর ও আপডেট</h3>
+          <button class="see-all" onclick="openNewsModal(0)">সব দেখুন →</button>
+        </div>
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </section>
+
+    <!-- Row 3: Developers, Achievements, Why Choose Us -->
+    <section class="grid-3">
+      <div class="section-box" id="developers">
+        <div class="section-header">
+          <h3>💻 ডেভেলপারদের জন্য</h3>
+          <button class="see-all" onclick="openPublishModal()">এখনই দেখুন →</button>
+        </div>
+        <div class="dev-box">
+          <div>
+            <p style="font-size:13px;margin-bottom:8px;color:#e2e8f0;">আপনার গেম, অ্যাপ ও সফটওয়্যারের জন্য:</p>
+            <ul class="check-list">
+              <li>সহজ জমা ব্যবস্থা</li>
+              <li>শক্তিশালী ড্যাশবোর্ড</li>
+              <li>ডাউনলোড পরিসংখ্যান</li>
+              <li>আয় করার সুযোগ</li>
+            </ul>
+            <button class="btn btn-gold" style="margin-top:10px;font-size:12.5px;padding:7px 12px;" onclick="openPublishModal()">ডেভেলপার হিসেবে নিবন্ধন করুন →</button>
+          </div>
+          <div class="secure-seal" style="background:linear-gradient(135deg,#0284c7,#1e3a8a)" onclick="openPublishModal()">
+            <div style="font-size:34px;">👨‍💻</div>
+            <div style="font-size:13px;">&lt;/&gt; SDK Portal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box" id="achievements">
+        <div class="section-header">
+          <h3>🏆 আমাদের অর্জন</h3>
+          <button class="see-all" onclick="openStatsModal()">সব দেখুন →</button>
+        </div>
+        <div class="stats-grid" onclick="openStatsModal()">
+          <div class="stat-card"><div class="num">5 কোটি+</div><div class="lbl">মোট ডাউনলোড</div></div>
+          <div class="stat-card"><div class="num">50 লাখ+</div><div class="lbl">সন্তুষ্ট ব্যবহারকারী</div></div>
+          <div class="stat-card"><div class="num">1 লাখ+</div><div class="lbl">ডেভেলপার</div></div>
+          <div class="stat-card"><div class="num">2 লাখ+</div><div class="lbl">পণ্য</div></div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <h3>🛡️ কেন আমাদের বেছে নেবেন?</h3>
+          <button class="see-all" onclick="openSecurityModal()">সব দেখুন →</button>
+        </div>
+        <div class="dev-box">
+          <ul class="check-list">
+            <li>নিরাপদ ও নির্ভরযোগ্য</li>
+            <li>100% আসল কন্টেন্ট</li>
+            <li>নিয়মিত আপডেট</li>
+            <li>দ্রুত ডাউনলোড</li>
+            <li>24/7 সহায়তা</li>
+          </ul>
+          <div class="secure-seal" onclick="openSecurityModal()">
+            <div style="font-size:26px;">🔒</div>
+            <div style="color:#fde047;font-size:18px;">100%</div>
+            <div>Secure</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Reviews & Special Offer -->
+    <section class="bottom-promo">
+      <div class="section-box">
+        <div class="section-header">
+          <h3>⭐ ব্যবহারকারীদের মতামত</h3>
+          <button class="see-all" onclick="openReviewModal()">+ মতামত লিখুন</button>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+
+      <div class="offer-card" id="offer">
+        <div style="font-size:42px;">🎁</div>
+        <h3 style="font-size:20px;font-weight:800;">নতুন ব্যবহারকারীদের জন্য বিশেষ অফার!</h3>
+        <p style="font-size:13.5px;color:#e0e7ff;">আজই যোগ দিন এবং পান বিশেষ সুবিধা!</p>
+        <button class="btn btn-red" onclick="openOfferModal()">এখনই যোগ দিন →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand" style="margin-bottom:8px;">
+          <div class="brand-badge">MX</div>
+          <div class="brand-text">
+            <h1>Moharrom <span>X</span></h1>
+            <p>তৈরি করুন • প্রকাশ করুন • আবিষ্কার করুন</p>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;">Your Ultimate Destination for Games, Apps & Software.</p>
+        <div class="social-row">
+          <button onclick="openInfoModal('YouTube', 'অফিশিয়াল Moharrom X YouTube চ্যানেল লিংক: youtube.com/@MoharromX')">▶</button>
+          <button onclick="openInfoModal('Facebook', 'অফিশিয়াল Moharrom X Facebook পেজ: facebook.com/MoharromX')">f</button>
+          <button onclick="openInfoModal('Discord', 'আমাদের গেমার ও ডেভেলপার Discord সার্ভার: discord.gg/moharromx')">👾</button>
+          <button onclick="openInfoModal('X (Twitter)', 'সর্বশেষ আপডেট পেতে ফলো করুন: x.com/MoharromX')">𝕏</button>
+          <button onclick="openInfoModal('Telegram', 'দ্রুত ডাউনলোড ও আপডেটের জন্য: t.me/MoharromX')">✈</button>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><button onclick="goHome()">হোম</button></li>
+          <li><button onclick="openCatalogModal('games', '🎮 গেমস')">গেমস</button></li>
+          <li><button onclick="openCatalogModal('apps', '🤖 অ্যান্ড্রয়েড অ্যাপ')">অ্যান্ড্রয়েড অ্যাপ</button></li>
+          <li><button onclick="openCatalogModal('apps', ' আইকন অ্যাপ')">আইকন অ্যাপ</button></li>
+          <li><button onclick="openCatalogModal('software', '💻 কম্পিউটার সফটওয়্যার')">কম্পিউটার সফটওয়্যার</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>রিসোর্স</h4>
+        <ul>
+          <li><button onclick="openNewsModal(0)">ব্লগ</button></li>
+          <li><button onclick="openTutorialsModal()">টিউটরিয়াল</button></li>
+          <li><button onclick="openFormModal('💬 সহায়তা কেন্দ্র', 'support')">সহায়তা কেন্দ্র</button></li>
+          <li><button onclick="openCatalogModal('all', '🗺️ সাইটম্যাপ — সকল পণ্য')">সাইটম্যাপ</button></li>
+          <li><button onclick="scrollToId('newsletter')">নিউজলেটার</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>আইনগত</h4>
+        <ul>
+          <li><button onclick="openInfoModal('গোপনীয়তা নীতি', 'আমরা ব্যবহারকারীর ব্যক্তিগত তথ্য সম্পূর্ণ সুরক্ষিত রাখি এবং কখনোই তৃতীয় পক্ষের কাছে বিক্রি করি না।')">গোপনীয়তা নীতি</button></li>
+          <li><button onclick="openInfoModal('ব্যবহারের শর্তাবলী', 'Moharrom X শুধুমাত্র বৈধ ও নিরাপদ গেম, অ্যাপ ও সফটওয়্যার ডাউনলোড এবং প্রকাশের প্ল্যাটফর্ম।')">ব্যবহারের শর্তাবলী</button></li>
+          <li><button onclick="openInfoModal('কপিরাইট নীতি', 'সব গেম ও অ্যাপ সংশ্লিষ্ট নির্মাতার মেধাস্বত্ব। কোনো আপত্তি থাকলে রিপোর্ট করুন।')">কপিরাইট নীতি</button></li>
+          <li><button onclick="openInfoModal('ডিএমসিএ নীতি', 'বৈধ কপিরাইট অনুরোধ ২৪ ঘণ্টার মধ্যে পর্যালোচনা করে ব্যবস্থা নেওয়া হয়।')">ডিএমসিএ নীতি</button></li>
+          <li><button onclick="openInfoModal('ডিসক্লেইমার', 'থার্ড-পার্টি সফটওয়্যারের ট্রেডমার্ক তাদের নিজ নিজ মালিকের।')">ডিসক্লেইমার</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>সাহায্য</h4>
+        <ul>
+          <li><button onclick="openFormModal('📞 যোগাযোগ করুন', 'contact')">যোগাযোগ করুন</button></li>
+          <li><button onclick="openFormModal('🎫 সাপোর্ট টিকেট', 'support')">সাপোর্ট টিকেট</button></li>
+          <li><button onclick="openFormModal('🚨 অভিযোগ জানান', 'report')">অভিযোগ জানান</button></li>
+          <li><button onclick="openReviewModal()">মতামত দিন</button></li>
+          <li><button onclick="openPublishModal()">কমিউনিটি</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" id="newsletter">
+        <h4>✉️ নিউজলেটার</h4>
+        <p style="font-size:12.5px;color:#cbd5e1;">সর্বশেষ আপডেট পেতে সাবস্ক্রাইব করুন!</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input id="newsletterEmail" type="email" required placeholder="আপনার ইমেইল লিখুন" />
+          <button type="submit">সাবস্ক্রাইব</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="copyright-bar">
+      <div class="copyright-inner">
+        <div id="t-copy">© 2026 Moharrom X. সর্বস্বত্ব সংরক্ষিত! | ❤️ দিয়ে তৈরি, গেমার ও নির্মাতাদের জন্য!</div>
+        <select class="lang-select" id="langSelect" aria-label="ভাষা">
+          <option value="bn" selected>🌐 বাংলা</option>
+          <option value="en">🌐 English</option>
+        </select>
+      </div>
+    </div>
+    <div class="red-accent-bar">© 2026 Moharrom X. সর্বস্বত্ব সংরক্ষিত! | ❤️ দিয়ে তৈরি, গেমার ও নির্মাতাদের জন্য!</div>
+  </footer>
+
+  <!-- Universal Modal -->
+  <div class="modal-backdrop" id="appModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Moharrom X</h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script>
+    const SEED = {
+      games: [
+        { name: "GTA VI (Next Gen)", rating: "4.9 (1.2M)", color: "#7c3aed", desc: "ওপেন ওয়ার্ল্ড অ্যাকশন গেম, পরবর্তী প্রজন্মের গ্রাফিক্স।" },
+        { name: "Minecraft (Adventure)", rating: "4.8 (2.5M)", color: "#15803d", desc: "সৃষ্টিশীল ব্লক বিল্ডিং ও সার্ভাইভাল অ্যাডভেঞ্চার।" },
+        { name: "Fortnite (Battle Royale)", rating: "4.8 (3.1M)", color: "#2563eb", desc: "মাল্টিপ্লেয়ার ব্যাটেল রয়্যাল অ্যাকশন।" },
+        { name: "Roblox (Creativity)", rating: "4.7 (2.8M)", color: "#0f172a", desc: "নিজের গেম তৈরি করুন ও অন্যের গেম খেলুন।" }
+      ],
+      apps: [
+        { name: "WhatsApp (মেসেজিং)", rating: "4.8 (5.0B)", color: "#16a34a", desc: "দ্রুত ও নিরাপদ মেসেজিং, ভয়েস ও ভিডিও কলিং।" },
+        { name: "YouTube (ভিডিও)", rating: "4.7 (5.0B)", color: "#dc2626", desc: "বিশ্বের সবচেয়ে বড় ভিডিও স্ট্রিমিং প্ল্যাটফর্ম।" },
+        { name: "TikTok (বিনোদন)", rating: "4.6 (1.0B)", color: "#0f172a", desc: "সংক্ষিপ্ত ভিডিও দেখুন ও তৈরি করুন।" },
+        { name: "Chrome (ব্রাউজার)", rating: "4.8 (10B+)", color: "#0284c7", desc: "দ্রুত, নিরাপদ ও আধুনিক ওয়েব ব্রাউজার।" }
+      ],
+      software: [
+        { name: "Windows 11 (ওএস)", rating: "4.8 (2.0B)", color: "#1d4ed8", desc: "আধুনিক ইন্টারফেস ও উচ্চ পারফরম্যান্স অপারেটিং সিস্টেম।" },
+        { name: "Photoshop (গ্রাফিক্স)", rating: "4.8 (1.0B)", color: "#0369a1", desc: "প্রফেশনাল ফটো এডিটিং ও গ্রাফিক্স ডিজাইন।" },
+        { name: "Visual Studio (কোড টুল)", rating: "4.8 (1.0B)", color: "#6d28d9", desc: "ডেভেলপারদের জন্য শক্তিশালী IDE ও কোডিং টুল।" },
+        { name: "VLC Media Player", rating: "4.7 (1.0B)", color: "#ea580c", desc: "সব ফরম্যাটের ভিডিও ও অডিও প্লেয়ার।" }
+      ],
+      play: [
+        { name: "8 Ball Pool", icon: "🎱", color: "#0f172a" },
+        { name: "Subway Surfers", icon: "🏃", color: "#0284c7" },
+        { name: "Among Us", icon: "👾", color: "#dc2626" },
+        { name: "Free Fire", icon: "🔥", color: "#7c3aed" }
+      ],
+      tools: [
+        { name: "WinRAR", short: "WinRAR", rating: "4.8", color: "#b91c1c", desc: "ফাইল কমপ্রেস ও এক্সট্রাক্ট করার জনপ্রিয় টুল।" },
+        { name: "CCleaner", short: "CC", rating: "4.7", color: "#0369a1", desc: "পিসি পরিষ্কার ও দ্রুতগতির ইউটিলিটি।" },
+        { name: "7-Zip", short: "7-Zip", rating: "4.9", color: "#1e293b", desc: "ফ্রি ও ওপেন-সোর্স আর্কাইভ টুল।" },
+        { name: "TeamViewer", short: "TV", rating: "4.6", color: "#2563eb", desc: "রিমোট ডেস্কটপ সাপোর্ট ও স্ক্রিন শেয়ারিং।" }
+      ],
+      news: [
+        { badge: "GTA VI", color: "#9333ea", title: "GTA VI এর অফিশিয়াল ট্রেইলার প্রকাশ!", date: "ডিসেম্বর ২৫, ২০২৬", body: "রকস্টার গেমসের বহুল প্রতীক্ষিত GTA VI-এর নতুন ট্রেইলার প্রকাশ পেয়েছে। উন্নত গ্রাফিক্স, বিশাল ওপেন ওয়ার্ল্ড এবং নতুন স্টোরিলাইন গেমারদের মাঝে ব্যাপক সাড়া ফেলেছে।" },
+        { badge: "MC 1.22", color: "#15803d", title: "Minecraft 1.22 আপডেট এসেছে!", date: "ডিসেম্বর ২৫, ২০২৬", body: "মাইনক্রাফটের ১.২২ আপডেটে যোগ হয়েছে নতুন বায়োম, ব্লক এবং মাল্টিপ্লেয়ার পারফরম্যান্স উন্নতি।" },
+        { badge: "WIN 12", color: "#1d4ed8", title: "Windows 12 আসছে শীঘ্রই!", date: "ডিসেম্বর ২৫, ২০২৬", body: "মাইক্রোসফট নতুন AI-চালিত Windows 12 নিয়ে কাজ করছে যা আরও দ্রুত, হালকা এবং নিরাপদ হবে।" }
+      ],
+      reviews: [
+        { name: "Rahim Islam", stars: 5, text: "দারুণ একটি ওয়েবসাইট! খুবই উপকারী।", time: "২৬ ডিসেম্বর ২০২৬, দুপুর ১:১৫" },
+        { name: "Fatema Akter", stars: 5, text: "গেম ও অ্যাপ ডাউনলোড করা খুব সহজ!", time: "২৬ ডিসেম্বর ২০২৬, দুপুর ৩:৩০" },
+        { name: "Sakib Hasan", stars: 5, text: "সুপার প্ল্যাটফর্ম! সবকিছু এক জায়গায়!", time: "২৬ ডিসেম্বর ২০২৬, বিকাল ৪:১০" }
+      ],
+      tutorials: [
+        { title: "HTML, CSS ও JS দিয়ে ওয়েবসাইট তৈরি", level: "শুরু" },
+        { title: "অ্যান্ড্রয়েড অ্যাপ পাবলিশ করার নিয়ম", level: "মধ্যম" },
+        { title: "গেম ডিজাইন ও ৩ডি মডেলিং বেসিক", level: "উন্নত" }
+      ]
+    };
+
+    const load = (k, fallback) => {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+      catch { return fallback; }
+    };
+
+    const state = {
+      games: load("mx_games", SEED.games),
+      apps: load("mx_apps", SEED.apps),
+      software: load("mx_software", SEED.software),
+      tools: load("mx_tools", SEED.tools),
+      reviews: load("mx_reviews", SEED.reviews),
+      user: load("mx_user", null),
+      downloads: Number(localStorage.getItem("mx_downloads") || 0),
+      subscribers: load("mx_subs", [])
+    };
+
+    const save = () => {
+      localStorage.setItem("mx_games", JSON.stringify(state.games));
+      localStorage.setItem("mx_apps", JSON.stringify(state.apps));
+      localStorage.setItem("mx_software", JSON.stringify(state.software));
+      localStorage.setItem("mx_tools", JSON.stringify(state.tools));
+      localStorage.setItem("mx_reviews", JSON.stringify(state.reviews));
+      localStorage.setItem("mx_user", JSON.stringify(state.user));
+      localStorage.setItem("mx_downloads", String(state.downloads));
+      localStorage.setItem("mx_subs", JSON.stringify(state.subscribers));
+    };
+
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("appModal").classList.remove("open");
+      if (window._gameTimer) { clearInterval(window._gameTimer); window._gameTimer = null; }
+    }
+
+    function renderAuth() {
+      const el = document.getElementById("authArea");
+      if (state.user) {
+        el.innerHTML = `
+          <div class="user-pill">👤 ${esc(state.user.name)}</div>
+          <button class="btn btn-dark" onclick="logoutUser()">লগআউট</button>
+        `;
+      } else {
+        el.innerHTML = `
+          <button class="btn btn-login" onclick="openAuthModal('login')">👤 লগইন</button>
+          <button class="btn btn-register" onclick="openAuthModal('register')">➕ নিবন্ধন করুন</button>
+        `;
+      }
+    }
+
+    function logoutUser() {
+      state.user = null;
+      save();
+      renderAuth();
+      showToast("সফলভাবে লগআউট হয়েছে।");
+    }
+
+    function renderAll() {
+      const cardHtml = (item, cat) => {
+        const safeName = esc(item.name);
+        const label = esc(item.short || item.name.split(" ")[0]);
+        return `
+          <div class="item-card" data-name="${safeName.toLowerCase()}" onclick="openDetailsModal('${cat}', '${safeName}')">
+            <div class="thumb" style="background:${item.color}">${label}</div>
+            <div class="item-name">${safeName}</div>
+            ${item.rating ? `<div class="item-rating">★ ${esc(item.rating)}</div>` : ""}
+            <button class="dl-btn" onclick="event.stopPropagation(); openDownloadModal('${safeName}')">ডাউনলোড</button>
+          </div>
+        `;
+      };
+
+      document.getElementById("gamesGrid").innerHTML = state.games.slice(0, 4).map(i => cardHtml(i, "games")).join("");
+      document.getElementById("appsGrid").innerHTML = state.apps.slice(0, 4).map(i => cardHtml(i, "apps")).join("");
+      document.getElementById("softwareGrid").innerHTML = state.software.slice(0, 4).map(i => cardHtml(i, "software")).join("");
+      document.getElementById("toolsGrid").innerHTML = state.tools.slice(0, 4).map(i => cardHtml(i, "tools")).join("");
+
+      document.getElementById("playGrid").innerHTML = SEED.play.map(p => `
+        <div class="item-card" data-name="${p.name.toLowerCase()}" onclick="openMiniGameModal('${esc(p.name)}', '${p.icon}')">
+          <div class="thumb" style="background:${p.color};font-size:28px;">${p.icon}</div>
+          <div class="item-name">${esc(p.name)}</div>
+          <button class="dl-btn" onclick="event.stopPropagation(); openMiniGameModal('${esc(p.name)}', '${p.icon}')">খেলুন</button>
+        </div>
+      `).join("");
+
+      document.getElementById("newsList").innerHTML = SEED.news.map((n, i) => `
+        <div class="news-row" data-name="${n.title.toLowerCase()}" onclick="openNewsModal(${i})">
+          <div class="news-badge" style="background:${n.color}">${n.badge}</div>
+          <div><strong>${n.title}</strong><small>${n.date}</small></div>
+        </div>
+      `).join("");
+
+      document.getElementById("reviewsGrid").innerHTML = state.reviews.slice(0, 3).map(r => `
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar">${esc(r.name.charAt(0).toUpperCase())}</div>
+            <div><strong>${esc(r.name)}</strong><div class="stars">${"★".repeat(r.stars || 5)}</div></div>
+          </div>
+          <p style="font-size:13px;">${esc(r.text)}</p>
+          <small style="color:#94a3b8;">${esc(r.time)}</small>
+        </div>
+      `).join("");
+    }
+
+    function openInfoModal(title, desc) {
+      openModal(title, `<p style="color:#cbd5e1;font-size:14.5px;margin-bottom:14px;">${desc}</p><button class="btn btn-login" onclick="closeModal()">ঠিক আছে</button>`);
+    }
+
+    function openDetailsModal(cat, name) {
+      const list = state[cat] || [];
+      const item = list.find(x => x.name === name) || { name, rating: "4.8", color: "#2563eb", desc: "নিরাপদ ও যাচাইকৃত ডিজিটাল ফাইল।" };
+      openModal(item.name, `
+        <div class="thumb" style="background:${item.color};height:100px;font-size:22px;margin-bottom:12px;">${esc(item.name)}</div>
+        <p style="color:#fde047;font-weight:700;margin-bottom:6px;">রেটিং: ★ ${esc(item.rating || "4.8")}</p>
+        <p style="color:#cbd5e1;font-size:14px;margin-bottom:16px;">${esc(item.desc || "নিরাপদ, দ্রুত এবং ভাইরাসমুক্ত ডাউনলোড।")}</p>
+        <button class="btn btn-register" style="width:100%;" onclick="openDownloadModal('${esc(item.name)}')">⬇ ডাউনলোড শুরু করুন</button>
+      `);
+    }
+
+    function openAuthModal(mode) {
+      const isReg = mode === "register";
+      openModal(isReg ? "নতুন অ্যাকাউন্ট নিবন্ধন করুন" : "লগইন করুন", `
+        <form class="modal-form" onsubmit="submitAuth(event, '${mode}')">
+          ${isReg ? `<label>পূর্ণ নাম</label><input id="mName" type="text" required placeholder="আপনার নাম লিখুন" />` : ""}
+          <label>ইমেইল</label><input id="mEmail" type="email" required placeholder="example@mail.com" />
+          <label>পাসওয়ার্ড</label><input id="mPass" type="password" required placeholder="কমপক্ষে ৪ অক্ষর" minlength="4" />
+          <button type="submit" class="btn btn-register">${isReg ? "নিবন্ধন সম্পন্ন করুন" : "লগইন করুন"}</button>
+        </form>
+      `);
+    }
+
+    function submitAuth(e, mode) {
+      e.preventDefault();
+      const email = document.getElementById("mEmail").value.trim();
+      const name = mode === "register" ? document.getElementById("mName").value.trim() : email.split("@")[0];
+      state.user = { name, email };
+      save();
+      renderAuth();
+      closeModal();
+      showToast(`✔ স্বাগতম, ${name}!`);
+    }
+
+    function openPublishModal() {
+      openModal("🚀 নিজের পণ্য প্রকাশ করুন", `
+        <form class="modal-form" onsubmit="submitProduct(event)">
+          <label>পণ্যের নাম</label><input id="pName" type="text" required placeholder="যেমন: Super Racing BD" />
+          <label>ক্যাটাগরি</label>
+          <select id="pCat">
+            <option value="games">গেমস</option>
+            <option value="apps">অ্যাপস</option>
+            <option value="software">সফটওয়্যার</option>
+            <option value="tools">টুলস ও ইউটিলিটি</option>
+          </select>
+          <label>সংক্ষিপ্ত বিবরণ</label><textarea id="pDesc" rows="2" placeholder="আপনার পণ্য সম্পর্কে লিখুন..."></textarea>
+          <label>রেটিং</label><input id="pRate" type="text" value="5.0 (নতুন)" />
+          <label>থিম রঙ</label><input id="pColor" type="color" value="#2563eb" />
+          <button type="submit" class="btn btn-register">প্ল্যাটফর্মে প্রকাশ করুন</button>
+        </form>
+      `);
+    }
+
+    function submitProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const cat = document.getElementById("pCat").value;
+      const desc = document.getElementById("pDesc").value.trim() || "নতুন প্রকাশিত পণ্য।";
+      const rating = document.getElementById("pRate").value.trim() || "5.0";
+      const color = document.getElementById("pColor").value;
+      state[cat].unshift({ name, rating, color, desc });
+      save();
+      renderAll();
+      closeModal();
+      showToast(`✔ "${name}" সফলভাবে প্রকাশিত হয়েছে!`);
+    }
+
+    function openDownloadModal(name) {
+      openModal(`⬇ ডাউনলোড হচ্ছে: ${name}`, `
+        <p style="font-size:13.5px;color:#cbd5e1;">ফাইল যাচাই ও নিরাপদ ডাউনলোড চলছে...</p>
+        <div class="progress-track"><div class="progress-fill" id="dlBar"></div></div>
+        <div id="dlPct" style="text-align:center;font-weight:800;color:#4ade80;font-size:16px;">0%</div>
+      `);
+      let p = 0;
+      const timer = setInterval(() => {
+        p += 20;
+        const bar = document.getElementById("dlBar");
+        const pct = document.getElementById("dlPct");
+        if (!bar) { clearInterval(timer); return; }
+        bar.style.width = p + "%";
+        pct.textContent = p + "%";
+        if (p >= 100) {
+          clearInterval(timer);
+          state.downloads++;
+          save();
+          pct.textContent = "✔ ডাউনলোড সম্পন্ন হয়েছে!";
+          showToast(`✔ ${name} ডাউনলোড সম্পন্ন!`);
+        }
+      }, 200);
+    }
+
+    function openMiniGameModal(name, icon) {
+      let score = 0;
+      let timeLeft = 15;
+      openModal(`🎮 ${name} — মিনি গেম`, `
+        <div style="display:flex;justify-content:space-between;font-weight:800;color:#facc15;">
+          <span>স্কোর: <b id="gScore">0</b></span>
+          <span>সময়: <b id="gTime">15</b>s</span>
+        </div>
+        <div class="arcade-arena" id="arena">
+          <button class="arcade-target" id="targetBtn" style="top:80px;left:40%;">${icon}</button>
+        </div>
+        <p style="font-size:12.5px;color:#cbd5e1;text-align:center;">আইকনটিতে দ্রুত ট্যাপ করে স্কোর বাড়ান!</p>
+      `);
+      const target = document.getElementById("targetBtn");
+      const arena = document.getElementById("arena");
+      const move = () => {
+        const maxX = Math.max(20, arena.clientWidth - 60);
+        const maxY = Math.max(20, arena.clientHeight - 60);
+        target.style.left = Math.floor(Math.random() * maxX) + "px";
+        target.style.top = Math.floor(Math.random() * maxY) + "px";
+      };
+      target.onclick = () => {
+        if (timeLeft <= 0) return;
+        score++;
+        document.getElementById("gScore").textContent = score;
+        move();
+      };
+      window._gameTimer = setInterval(() => {
+        timeLeft--;
+        const tEl = document.getElementById("gTime");
+        if (!tEl) { clearInterval(window._gameTimer); return; }
+        tEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(window._gameTimer);
+          showToast(`🎮 খেলা শেষ! আপনার স্কোর: ${score}`);
+        }
+      }, 1000);
+    }
+
+    function openNewsModal(idx) {
+      const n = SEED.news[idx];
+      openModal(n.title, `
+        <div style="color:#fde047;font-size:12.5px;margin-bottom:8px;">${n.date}</div>
+        <p style="color:#e2e8f0;font-size:14.5px;margin-bottom:16px;">${n.body}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${SEED.news.map((item, i) => `<button class="btn btn-dark" style="font-size:12px;padding:6px 10px;" onclick="openNewsModal(${i})">${item.badge}</button>`).join("")}
+        </div>
+      `);
+    }
+
+    function openCatalogModal(cat, title) {
+      const list = cat === "all"
+        ? [...state.games, ...state.apps, ...state.software, ...state.tools]
+        : (state[cat] || []);
+      openModal(title, `
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+          ${list.map(i => `
+            <div class="item-card" onclick="openDownloadModal('${esc(i.name)}')">
+              <div class="thumb" style="background:${i.color};height:56px;">${esc(i.short || i.name.split(" ")[0])}</div>
+              <div class="item-name">${esc(i.name)}</div>
+              <button class="dl-btn" onclick="event.stopPropagation(); openDownloadModal('${esc(i.name)}')">ডাউনলোড</button>
+            </div>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    function openTutorialsModal() {
+      openModal("🎬 টিউটোরিয়াল হাব", `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${SEED.tutorials.map(t => `
+            <div class="news-row" onclick="showToast('▶ টিউটোরিয়াল চালু হচ্ছে: ${esc(t.title)}')">
+              <div class="news-badge" style="background:#2563eb;">ভিডিও</div>
+              <div><strong>${t.title}</strong><small>স্তর: ${t.level}</small></div>
+            </div>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    function openStatsModal() {
+      openModal("🏆 আমাদের অর্জন ও পরিসংখ্যান", `
+        <div class="stats-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;">
+          <div class="stat-card"><div class="num">5 কোটি+</div><div class="lbl">মোট ডাউনলোড</div></div>
+          <div class="stat-card"><div class="num">50 লাখ+</div><div class="lbl">সন্তুষ্ট ব্যবহারকারী</div></div>
+          <div class="stat-card"><div class="num">1 লাখ+</div><div class="lbl">ডেভেলপার</div></div>
+          <div class="stat-card"><div class="num">2 লাখ+</div><div class="lbl">পণ্য</div></div>
+        </div>
+        <p style="color:#4ade80;font-weight:700;text-align:center;">আপনার এই ব্রাউজারে মোট ডাউনলোড: ${state.downloads}টি</p>
+      `);
+    }
+
+    function openSecurityModal() {
+      openModal("🛡️ ১০০% নিরাপত্তা ও যাচাইকরণ", `
+        <ul class="check-list" style="margin-bottom:14px;">
+          <li>প্রতিটি ফাইল অটোমেটেড ম্যালওয়্যার স্ক্যানকৃত</li>
+          <li>অফিশিয়াল সোর্স ও চেকসাম ভেরিফিকেশন</li>
+          <li>HTTPS এনক্রিপ্টেড ফাস্ট ডাউনলোড সার্ভার</li>
+          <li>২৪/৭ সাপোর্ট ও কমিউনিটি মডারেশন</li>
+        </ul>
+        <button class="btn btn-register" onclick="closeModal()">বুঝেছি</button>
+      `);
+    }
+
+    function openOfferModal() {
+      openModal("🎁 নতুন ব্যবহারকারীদের বিশেষ অফার!", `
+        <p style="color:#e2e8f0;font-size:14px;">নিচের প্রোমো কোডটি কপি করে ফ্রি VIP প্রিমিয়াম সুবিধা নিন:</p>
+        <div class="promo-code-box">
+          <span id="promoText">MOHARROMX2026</span>
+          <button class="btn btn-gold" style="padding:6px 10px;font-size:12px;" onclick="copyPromo()">কপি</button>
+        </div>
+        <button class="btn btn-red" style="width:100%;" onclick="closeModal(); showToast('🎁 প্রোমো অফার সফলভাবে ক্লেইম করা হয়েছে!')">এখনই ক্লেইম করুন</button>
+      `);
+    }
+
+    function copyPromo() {
+      const text = "MOHARROMX2026";
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("✔ প্রোমো কোড কপি হয়েছে: " + text);
+    }
+
+    function openReviewModal() {
+      openModal("⭐ আপনার মতামত লিখুন", `
+        <form class="modal-form" onsubmit="submitReview(event)">
+          <label>আপনার নাম</label><input id="rName" type="text" required value="${state.user ? esc(state.user.name) : ""}" placeholder="আপনার নাম" />
+          <label>রেটিং</label>
+          <select id="rStars">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★ (4)</option>
+            <option value="3">★★★ (3)</option>
+          </select>
+          <label>মতামত</label><textarea id="rText" rows="3" required placeholder="আপনার অভিজ্ঞতা লিখুন..."></textarea>
+          <button type="submit" class="btn btn-register">মতামত জমা দিন</button>
+        </form>
+      `);
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      state.reviews.unshift({
+        name: document.getElementById("rName").value.trim(),
+        stars: Number(document.getElementById("rStars").value),
+        text: document.getElementById("rText").value.trim(),
+        time: "এইমাত্র"
+      });
+      save();
+      renderAll();
+      closeModal();
+      showToast("✔ আপনার মতামত সফলভাবে যোগ হয়েছে!");
+    }
+
+    function openFormModal(title, type) {
+      openModal(title, `
+        <form class="modal-form" onsubmit="event.preventDefault(); closeModal(); showToast('✔ আপনার বার্তা সফলভাবে পাঠানো হয়েছে!');">
+          <label>আপনার নাম</label><input type="text" required placeholder="পূর্ণ নাম" />
+          <label>ইমেইল</label><input type="email" required placeholder="example@mail.com" />
+          <label>${type === 'report' ? 'অভিযোগের বিবরণ' : 'বার্তা'}</label>
+          <textarea rows="3" required placeholder="বিস্তারিত লিখুন..."></textarea>
+          <button type="submit" class="btn btn-register">পাঠিয়ে দিন</button>
+        </form>
+      `);
+    }
+
+    function scrollToId(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function navClick(btn, id) {
+      document.querySelectorAll("#primaryNav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      scrollToId(id);
+    }
+
+    function goHome() {
+      clearSearch();
+      document.querySelectorAll("#primaryNav button").forEach((b, i) => b.classList.toggle("active", i === 0));
+      scrollToId("top");
+    }
+
+    // Search
+    const searchInput = document.getElementById("searchInput");
+    function filterAll() {
+      const q = searchInput.value.trim().toLowerCase();
+      let found = 0;
+      document.querySelectorAll("[data-name]").forEach(el => {
+        const ok = !q || el.dataset.name.includes(q);
+        el.style.display = ok ? (el.classList.contains("news-row") ? "flex" : "flex") : "none";
+        if (ok) found++;
+      });
+      const notice = document.getElementById("searchNotice");
+      if (q) {
+        notice.style.display = "flex";
+        document.getElementById("searchNoticeText").textContent = found > 0
+          ? `"${searchInput.value}"-এর জন্য ${found}টি ফলাফল পাওয়া গেছে।`
+          : `"${searchInput.value}" নামে কোনো ফলাফল পাওয়া যায়নি।`;
+      } else {
+        notice.style.display = "none";
+      }
+    }
+    function clearSearch() { searchInput.value = ""; filterAll(); }
+    document.getElementById("searchBtn").addEventListener("click", filterAll);
+    searchInput.addEventListener("input", filterAll);
+
+    // Newsletter
+    document.getElementById("newsletterForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("newsletterEmail").value.trim();
+      state.subscribers.push(email);
+      save();
+      e.target.reset();
+      showToast("✉️ নিউজলেটারে সাবস্ক্রাইব করা হয়েছে!");
+    });
+
+    // Language toggle
+    document.getElementById("langSelect").addEventListener("change", e => {
+      const en = e.target.value === "en";
+      document.getElementById("t-tagline").textContent = en ? "Create • Publish • Discover" : "তৈরি করুন • প্রকাশ করুন • আবিষ্কার করুন";
+      document.getElementById("t-hero-title").textContent = en ? "The Ultimate Platform for Games, Apps & Software!" : "গেম, অ্যাপ ও সফটওয়্যারের সর্বোচ্চ প্ল্যাটফর্ম!";
+      document.getElementById("t-hero-sub").textContent = en ? "Download, enjoy, and share your creations with the world!" : "ডাউনলোড করুন, উপভোগ করুন, এবং আপনার সৃষ্টিকে বিশ্বে ছড়িয়ে দিন!";
+      document.getElementById("t-sec-games").textContent = en ? "🎮 Popular Games" : "🎮 জনপ্রিয় গেমস";
+      document.getElementById("t-sec-apps").textContent = en ? "📱 Popular Apps" : "📱 জনপ্রিয় অ্যাপস";
+      document.getElementById("t-sec-software").textContent = en ? "💿 Popular Software" : "💿 জনপ্রিয় সফটওয়্যার";
+      document.getElementById("t-copy").textContent = en ? "© 2026 Moharrom X. All rights reserved! | Made with ❤️ for gamers & creators!" : "© 2026 Moharrom X. সর্বস্বত্ব সংরক্ষিত! | ❤️ দিয়ে তৈরি, গেমার ও নির্মাতাদের জন্য!";
+      showToast(en ? "Language switched to English" : "ভাষা বাংলায় পরিবর্তন হয়েছে");
+    });
+
+    renderAuth();
+    renderAll();
+  </script>
+</body>
+</html>
